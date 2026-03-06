@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient( 90deg , magenta , hotpink, lightpink,pink);
+        
+        }
+        h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        input {
+            padding: 10px;
+            width: 300px;
+            border: none;
+            background-color: pink;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+         button:hover {
+            background-color: #ff1493;
+        }
+    </style>
+</head>
+<body>
+    <h3>Dad Joke Generator 😏</h3>
+   <form action="" id="joke"></form>
+    <button id="search-btn">Search</button>
+    <script>
+        const joke =document.getElementById('joke');
+        const searchBtn = document.getElementById('search-btn'); 
+
+        async function fetchJoke () {
+            try {
+                searchBtn.disabled = true;
+                searchBtn.textContent = 'Loading...';
+
+                const response = await fetch("https://icanhazdadjoke.com/", {
+                    headers: {
+                        Accept: 'application/json',
+                    },
+
+                });
+                if (!response.ok) throw new Error('Network response was not ok');
+                const data = await response.json();
+                console.log(data);
+                joke.textContent = data.joke;
+                
+            } catch (err) {
+                console.error(err);
+                joke.textContent = 'Failed to fetch a joke. Please try again.';
+            }
+            finally{
+                searchBtn.disabled = false;
+                searchBtn.textContent = 'new joke please';
+            }
+        }
+        searchBtn.addEventListener('click', fetchJoke);
+        fetchJoke();
+    </script>
+</body>
+</html>
